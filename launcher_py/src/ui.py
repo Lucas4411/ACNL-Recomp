@@ -271,7 +271,7 @@ class LauncherWindow(QMainWindow):
             self.nav_buttons[key] = button
         self.nav_buttons["play"].setChecked(True)
 
-        foot = QLabel(f"v3.0.1 · {self.paths.describe()}")
+        foot = QLabel(f"v3.0.2 · {self.paths.describe()}")
         foot.setObjectName("sideFoot")
         side_layout.addStretch()
         side_layout.addWidget(foot)
@@ -649,7 +649,7 @@ class LauncherWindow(QMainWindow):
         texts = QVBoxLayout()
         name = QLabel("ACNL-Recomp")
         name.setObjectName("heading")
-        version = QLabel("LAUNCHER v3.0.1")
+        version = QLabel("LAUNCHER v3.0.2")
         version.setObjectName("brandSub")
         texts.addWidget(name)
         texts.addWidget(version)

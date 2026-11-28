@@ -1,5 +1,5 @@
 ==============================================================
-  ACNL-Recomp - Instalador  |  Launcher v3.0.1
+  ACNL-Recomp - Instalador  |  Launcher v3.0.2
 ==============================================================
 
 Este instalador monta o ACNL-Recomp no seu PC e baixa as
@@ -18,7 +18,7 @@ REQUISITOS
 --------------------------------------------------------------
 COMO INSTALAR
 --------------------------------------------------------------
-1. Execute ACNL-Setup-3.0.1.exe.
+1. Execute ACNL-Setup-3.0.2.exe.
 2. Escolha a pasta (padrao: %LOCALAPPDATA%\ACNL-Recomp) e
    conclua a instalacao.
 3. Ao terminar, o instalador baixa automaticamente:
@@ -81,7 +81,7 @@ RECOMPILACAO: PROGRESSO E CANCELAMENTO
 --------------------------------------------------------------
 VERSAO PORTATIL (ZIP)
 --------------------------------------------------------------
-O arquivo ACNL-Portable-3.0.1.zip nao precisa de instalador:
+O arquivo ACNL-Portable-3.0.2.zip nao precisa de instalador:
 1. Extraia para uma pasta sua (ex.: C:\ACNL-Recomp).
 2. Execute INICIAR.cmd.
 3. Na primeira vez, ele baixa Zakuro e o GCC e abre o launcher.

@@ -1,7 +1,7 @@
 ﻿<p align="center">
   <img src="assets/banner.png" alt="ACNL-Recomp" width="760">
   <br>
-  <a href="https://github.com/Lucas4411/ACNL-Recomp/releases"><img src="https://img.shields.io/badge/vers%C3%A3o-v3.0.1-00B894?style=flat-square" alt="Versão 3.0"></a>
+  <a href="https://github.com/Lucas4411/ACNL-Recomp/releases"><img src="https://img.shields.io/badge/vers%C3%A3o-v3.0.2-00B894?style=flat-square" alt="Versão 3.0"></a>
   <a href="https://opencode.ai"><img src="https://img.shields.io/badge/built%20with-OpenCode-00B894?style=flat-square" alt="Built with OpenCode"></a>
 </p>
 
@@ -36,23 +36,25 @@ uma cópia legítima e gerar o seu próprio dump (`.3ds` ou `.cxi`).
 
 | Arquivo | Para que serve |
 | :--- | :--- |
-| `ACNL-Setup-3.0.1.exe` | Instalador: copia tudo para `%LOCALAPPDATA%\ACNL-Recomp` |
-| `ACNL-Portable-3.0.1.zip` | Portátil: pasta independente, sem instalação |
-| `ACNL-Installer-v3.0.1.zip` | Instalador + documentação |
+| `ACNL-Setup-3.0.2.exe` | Instalador: copia tudo para `%LOCALAPPDATA%\ACNL-Recomp` |
+| `ACNL-Portable-3.0.2.zip` | Portátil: pasta independente, sem instalação |
+| `ACNL-Installer-v3.0.2.zip` | Instalador + documentação |
+| `3dsrecomp.exe` | Recompilador (usado pelo bootstrap se faltar) |
 | `SHA256SUMS.txt` | Hashes para conferir o download |
 
 Todos os arquivos estão em
-[Releases](https://github.com/Lucas4411/ACNL-Recomp/releases/tag/v3.0.1). O
-instalador e a portátil baixam o **Zakuro** e o **w64devkit (GCC)** no primeiro
-uso, com verificação por SHA256. O `3dsrecomp.exe` **não é redistribuído**: copie
-o seu binário para a pasta do launcher para habilitar a recompilação.
+[Releases](https://github.com/Lucas4411/ACNL-Recomp/releases/tag/v3.0.2). O
+instalador e a portátil já incluem o **`3dsrecomp.exe`** e baixam o **Zakuro** e
+o **w64devkit (GCC)** no primeiro uso, sempre com verificação por SHA256. Se o
+`3dsrecomp` faltar, o bootstrap baixa automaticamente da release do projeto.
 
 ---
 
-## Novidades da v3.0.1
+## Novidades da v3.0.2
 
-- **Correção do bootstrap:** o `3dsrecomp` é opcional e **não bloqueia mais** a
-  abertura do launcher nem a instalação das dependências.
+- **Correção do bootstrap:** o `3dsrecomp` agora é **baixado automaticamente**
+  quando falta, passa a vir dentro do setup/portátil e **não bloqueia mais** a
+  abertura do launcher se o download falhar.
 - Launcher reescrito em **PySide6/Qt**, com tema "folha modernizada".
 - **5 abas:** Jogar, Gráficos, Controles, Estatísticas e Sobre.
 - **Saudações automáticas** com usuário do PC e período do dia, sem repetir a anterior.
@@ -61,7 +63,8 @@ o seu binário para a pasta do launcher para habilitar a recompilação.
 - **Compatibilidade** com `launcher_config.json` e `settings.toml` preservada.
 - **Portátil** com `portable.flag`, mantendo o config dentro da própria pasta.
 
-> As releases **v3.0** e **v2.0** continuam disponíveis em
+> As releases **v3.0.1**, **v3.0** e **v2.0** continuam disponíveis em
+> [`releases/tag/v3.0.1`](https://github.com/Lucas4411/ACNL-Recomp/releases/tag/v3.0.1),
 > [`releases/tag/v3.0`](https://github.com/Lucas4411/ACNL-Recomp/releases/tag/v3.0)
 > e [`releases/tag/v2.0`](https://github.com/Lucas4411/ACNL-Recomp/releases/tag/v2.0).
 
@@ -156,7 +159,7 @@ powershell -ExecutionPolicy Bypass -File build\build-installer.ps1
 powershell -ExecutionPolicy Bypass -File build\build-portable.ps1
 ```
 
-Saídas: `installer\output\ACNL-Setup-3.0.1.exe` e `dist\ACNL-Portable-3.0.1.zip`.
+Saídas: `installer\output\ACNL-Setup-3.0.2.exe` e `dist\ACNL-Portable-3.0.2.zip`.
 
 ---
 

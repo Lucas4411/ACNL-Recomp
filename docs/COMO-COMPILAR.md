@@ -13,7 +13,7 @@ do código-fonte.
 | Python 3.10+ | Roda o launcher em desenvolvimento e o PyInstaller |
 | Windows PowerShell 5.1 | Já vem no Windows (`powershell.exe`) |
 | [ps2exe](https://github.com/MScholtes/PS2EXE) | Compila o bootstrap `.ps1` em `.exe` |
-| [Inno Setup 6/7](https://jrsoftware.org/isinfo.php) | Gera o `ACNL-Setup-3.0.1.exe` |
+| [Inno Setup 6/7](https://jrsoftware.org/isinfo.php) | Gera o `ACNL-Setup-3.0.2.exe` |
 | `3dsrecomp.exe` | Recompilador (MIT). Não é redistribuído aqui (opcional no build) |
 
 Instale as dependências uma vez:
@@ -26,14 +26,16 @@ Install-Module ps2exe -Scope CurrentUser
 ### Sobre o `3dsrecomp.exe`
 
 O repositório oficial <https://github.com/fearkov/3dsrecomp> não publica binário
-pronto. Duas opções:
+pronto. O projeto disponibiliza o executável como asset `3dsrecomp.exe` na
+release `v3.0.2`. Opções:
 
+- **Baixar da release:** baixe `3dsrecomp.exe` e coloque em
+  `installer\3dsrecomp.exe` para gerar pacotes já com o recompilador.
 - **Compilar:** `cargo build --release` no repositório do 3dsrecomp e copiar
   `target\release\3dsrecomp.exe`.
-- **Extrair do instalador oficial:** rode `ACNL-Setup-3.0.1.exe` (da página de
-  releases) e copie o `3dsrecomp.exe` da pasta de instalação.
 
-Coloque o arquivo em `installer\3dsrecomp.exe`.
+Durante a instalação, o bootstrap baixa o asset automaticamente se o binário
+estiver faltando, sempre conferindo o SHA256.
 
 ---
 
@@ -60,7 +62,7 @@ os acentos no Windows PowerShell).
 powershell -ExecutionPolicy Bypass -File build\build-installer.ps1
 ```
 
-Saída: `installer\output\ACNL-Setup-3.0.1.exe`.
+Saída: `installer\output\ACNL-Setup-3.0.2.exe`.
 
 Se o Inno Setup estiver em outro lugar:
 
@@ -78,8 +80,8 @@ powershell -ExecutionPolicy Bypass -File build\build-portable.ps1
 
 Saída:
 
-- `dist\ACNL-Portable-3.0.1\` — pasta pronta para usar
-- `dist\ACNL-Portable-3.0.1.zip`
+- `dist\ACNL-Portable-3.0.2\` — pasta pronta para usar
+- `dist\ACNL-Portable-3.0.2.zip`
 
 ---
 
@@ -106,10 +108,10 @@ installer\
   leaf.ico
   installer.iss
   output\
-    ACNL-Setup-3.0.1.exe     (build)
+    ACNL-Setup-3.0.2.exe     (build)
 dist\
-  ACNL-Portable-3.0.1\
-  ACNL-Portable-3.0.1.zip
+  ACNL-Portable-3.0.2\
+  ACNL-Portable-3.0.2.zip
 ```
 
 ---
@@ -123,5 +125,5 @@ dist\
   `build-launcher.ps1` já cuida disso.
 - **`ISCC.exe nao encontrado`:** instale o Inno Setup 6/7 ou use `-Iscc`.
 - **Instalador não compila por falta de arquivo:** rode
-  `build\build-launcher.ps1` antes. O `3dsrecomp.exe` é opcional — sem ele o
-  pacote é gerado sem a recompilação disponível.
+  `build\build-launcher.ps1` antes. Sem `installer\3dsrecomp.exe` o pacote é
+  gerado sem o binário, mas o bootstrap baixa o asset na instalação.
