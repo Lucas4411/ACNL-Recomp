@@ -1,11 +1,11 @@
-<#
-    Gera ACNL-Setup-3.0.exe com o Inno Setup 6.
+﻿<#
+    Gera ACNL-Setup-3.0.1.exe com o Inno Setup 6.
 
     Antes de rodar:
       1. build\build-launcher.ps1  (gera ACNL-Launcher.exe e ACNL-Bootstrap.exe)
       2. coloque 3dsrecomp.exe em installer\
 
-    Saida: installer\output\ACNL-Setup-3.0.exe
+    Saida: installer\output\ACNL-Setup-3.0.1.exe
 #>
 param(
     [string]$Iscc
@@ -49,4 +49,4 @@ if (-not $Iscc -or -not (Test-Path $Iscc)) {
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup falhou (codigo $LASTEXITCODE)." }
 
 Write-Output '--- gerado ---'
-Get-Item (Join-Path $repo 'installer\output\ACNL-Setup-3.0.exe') | Select-Object FullName, Length, LastWriteTime | Format-Table -AutoSize
+Get-Item (Join-Path $repo 'installer\output\ACNL-Setup-3.0.1.exe') | Select-Object FullName, Length, LastWriteTime | Format-Table -AutoSize

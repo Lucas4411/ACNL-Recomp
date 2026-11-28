@@ -1,4 +1,4 @@
-<#
+﻿<#
     Gera os executáveis usados pelo setup e pela versão portátil.
 
       - ACNL-Launcher.exe   -> PyInstaller (launcher_py, PySide6/Qt)
@@ -75,7 +75,7 @@ Invoke-PS2EXE `
     -company    'ACNL-Recomp' `
     -product    'ACNL-Recomp' `
     -copyright  'Projeto ACNL-Recomp' `
-    -version    '3.0.0.0' `
+    -version    '3.0.1.0' `
     -x64 -STA -noConsole -DPIAware -supportOS -noConfigFile
 
 Write-Output '--- gerados ---'

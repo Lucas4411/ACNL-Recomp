@@ -1,6 +1,7 @@
 ﻿# ACNL-Recomp Bootstrap
 # Baixa o Zakuro (runtime) e o w64devkit/GCC (compilador C portatil),
 # configura a pasta do projeto e abre o launcher.
+# O 3dsrecomp e opcional: nao e baixado nem redistribuido.
 # Nao baixa nem inclui ROM ou assets do jogo.
 
 param(
@@ -168,7 +169,7 @@ function Test-SystemCompiler {
 function Get-ZakuroInfo {
     try {
         $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/fearkov/zakuro/releases/latest' `
-            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/3.0' } -TimeoutSec 30
+            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/3.0.1' } -TimeoutSec 30
         $asset = $release.assets | Where-Object { $_.name -eq 'zakuro-windows-x86_64.zip' } | Select-Object -First 1
         if ($asset) {
             $sha = ''
@@ -184,7 +185,7 @@ function Get-ZakuroInfo {
 function Get-W64Info {
     try {
         $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/skeeto/w64devkit/releases/latest' `
-            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/3.0' } -TimeoutSec 30
+            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/3.0.1' } -TimeoutSec 30
         $asset = $release.assets | Where-Object { $_.name -match '^w64devkit-x64-.*\.7z\.exe$' } | Select-Object -First 1
         if ($asset) {
             $sha = ''
@@ -224,7 +225,7 @@ function Download-File {
 
             $client = New-Object System.Net.Http.HttpClient
             $client.Timeout = [TimeSpan]::FromMinutes(30)
-            $client.DefaultRequestHeaders.UserAgent.ParseAdd('ACNL-Bootstrap/3.0')
+            $client.DefaultRequestHeaders.UserAgent.ParseAdd('ACNL-Bootstrap/3.0.1')
 
             $response = $null
             $stream = $null
@@ -437,15 +438,17 @@ function Update-State {
     $missing = @()
     if (-not (Test-Path $ZakuroExe)) { $missing += 'Zakuro' }
     if (-not (Test-Path $GccExe) -and -not (Test-SystemCompiler)) { $missing += 'GCC (w64devkit)' }
-    if (-not (Test-Path $RecompExe)) { $missing += '3dsrecomp' }
+
+    # O 3dsrecomp nao e redistribuido: e opcional e nao bloqueia o launcher.
+    $recompText = if (Test-Path $RecompExe) { 'presente' } else { 'opcional' }
 
     if ($missing.Count -eq 0) {
-        $status.Text = 'Tudo pronto!'
+        $status.Text = 'Tudo pronto! (3dsrecomp: ' + $recompText + ')'
         $status.ForeColor = [System.Drawing.Color]::FromArgb(0, 184, 148)
         $btnInstall.Text = 'Verificar / atualizar'
         $btnOpen.Enabled = $true
     } else {
-        $status.Text = 'Faltam: ' + ($missing -join ', ')
+        $status.Text = 'Faltam: ' + ($missing -join ', ') + ' | 3dsrecomp: ' + $recompText
         $status.ForeColor = [System.Drawing.Color]::FromArgb(240, 160, 75)
         $btnInstall.Text = 'Instalar dependencias'
         $btnOpen.Enabled = $false
@@ -502,11 +505,13 @@ $btnInstall.Add_Click({
 
         Save-LauncherConfig
 
+        $recompVersion = if (Test-Path $RecompExe) { 'presente' } else { 'opcional - copie o seu binario' }
         $text = @(
             'ACNL-Recomp - dependencias'
             ('Instalado em: ' + $RootPath)
             ('Zakuro: ' + $zakuroVersion)
             ('GCC (w64devkit): ' + $compilerVersion)
+            ('3dsrecomp: ' + $recompVersion)
             ('Atualizado em: ' + (Get-Date).ToString('s'))
         ) -join [Environment]::NewLine
         [System.IO.File]::WriteAllText($VersionFile, $text, [System.Text.UTF8Encoding]::new($false))

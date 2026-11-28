@@ -35,8 +35,8 @@ python -m pip install -r requirements.txt
 Install-Module ps2exe -Scope CurrentUser
 
 .\build\build-launcher.ps1        # installer\ACNL-Launcher.exe + ACNL-Bootstrap.exe
-.\build\build-installer.ps1       # installer\output\ACNL-Setup-3.0.exe
-.\build\build-portable.ps1        # dist\ACNL-Portable-3.0.zip
+.\build\build-installer.ps1       # installer\output\ACNL-Setup-3.0.1.exe
+.\build\build-portable.ps1        # dist\ACNL-Portable-3.0.1.zip
 ```
 
 O `ACNL-Launcher.exe` é **onefile**: Qt e assets ficam embutidos, sem DLLs

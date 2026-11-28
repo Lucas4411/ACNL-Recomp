@@ -13,7 +13,7 @@ do código-fonte.
 | Python 3.10+ | Roda o launcher em desenvolvimento e o PyInstaller |
 | Windows PowerShell 5.1 | Já vem no Windows (`powershell.exe`) |
 | [ps2exe](https://github.com/MScholtes/PS2EXE) | Compila o bootstrap `.ps1` em `.exe` |
-| [Inno Setup 6/7](https://jrsoftware.org/isinfo.php) | Gera o `ACNL-Setup-3.0.exe` |
+| [Inno Setup 6/7](https://jrsoftware.org/isinfo.php) | Gera o `ACNL-Setup-3.0.1.exe` |
 | `3dsrecomp.exe` | Recompilador (MIT). Não é redistribuído aqui (opcional no build) |
 
 Instale as dependências uma vez:
@@ -30,7 +30,7 @@ pronto. Duas opções:
 
 - **Compilar:** `cargo build --release` no repositório do 3dsrecomp e copiar
   `target\release\3dsrecomp.exe`.
-- **Extrair do instalador oficial:** rode `ACNL-Setup-3.0.exe` (da página de
+- **Extrair do instalador oficial:** rode `ACNL-Setup-3.0.1.exe` (da página de
   releases) e copie o `3dsrecomp.exe` da pasta de instalação.
 
 Coloque o arquivo em `installer\3dsrecomp.exe`.
@@ -60,7 +60,7 @@ os acentos no Windows PowerShell).
 powershell -ExecutionPolicy Bypass -File build\build-installer.ps1
 ```
 
-Saída: `installer\output\ACNL-Setup-3.0.exe`.
+Saída: `installer\output\ACNL-Setup-3.0.1.exe`.
 
 Se o Inno Setup estiver em outro lugar:
 
@@ -78,8 +78,8 @@ powershell -ExecutionPolicy Bypass -File build\build-portable.ps1
 
 Saída:
 
-- `dist\ACNL-Portable-3.0\` — pasta pronta para usar
-- `dist\ACNL-Portable-3.0.zip`
+- `dist\ACNL-Portable-3.0.1\` — pasta pronta para usar
+- `dist\ACNL-Portable-3.0.1.zip`
 
 ---
 
@@ -106,10 +106,10 @@ installer\
   leaf.ico
   installer.iss
   output\
-    ACNL-Setup-3.0.exe     (build)
+    ACNL-Setup-3.0.1.exe     (build)
 dist\
-  ACNL-Portable-3.0\
-  ACNL-Portable-3.0.zip
+  ACNL-Portable-3.0.1\
+  ACNL-Portable-3.0.1.zip
 ```
 
 ---

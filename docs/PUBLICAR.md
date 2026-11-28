@@ -8,9 +8,9 @@ ou caminhos pessoais. Os arquivos da release são gerados pelos scripts em
 
 | Arquivo | Para que serve |
 | :--- | :--- |
-| `ACNL-Setup-3.0.exe` | Instalador (recomendado para a maioria dos usuários) — `build\build-installer.ps1` |
-| `ACNL-Portable-3.0.zip` | Versão portátil, sem instalador — `build\build-portable.ps1` |
-| `ACNL-Installer-v3.0.zip` | O instalador + documentação, em ZIP |
+| `ACNL-Setup-3.0.1.exe` | Instalador (recomendado para a maioria dos usuários) — `build\build-installer.ps1` |
+| `ACNL-Portable-3.0.1.zip` | Versão portátil, sem instalador — `build\build-portable.ps1` |
+| `ACNL-Installer-v3.0.1.zip` | O instalador + documentação, em ZIP |
 | `SHA256SUMS.txt` | Hashes para verificar os downloads |
 | `README.md` | Texto principal do repositório |
 | `docs\LEIA-ME.txt` | Instruções para o usuário final |
@@ -35,27 +35,27 @@ ou caminhos pessoais. Os arquivos da release são gerados pelos scripts em
 
 ---
 
-## 2. Criar a release `v3.0`
+## 2. Criar a release `v3.0.1`
 
 1. No repositório, abra **Releases** → **Draft a new release**.
-2. **Choose a tag**: `v3.0` → **Create new tag on publish**.
+2. **Choose a tag**: `v3.0.1` → **Create new tag on publish**.
 3. **Target**: `main`.
-4. **Release title**: `ACNL-Recomp v3.0`.
+4. **Release title**: `ACNL-Recomp v3.0.1`.
 5. Anexe os arquivos:
-   - `ACNL-Setup-3.0.exe`
-   - `ACNL-Portable-3.0.zip`
-   - `ACNL-Installer-v3.0.zip`
+   - `ACNL-Setup-3.0.1.exe`
+   - `ACNL-Portable-3.0.1.zip`
+   - `ACNL-Installer-v3.0.1.zip`
    - `SHA256SUMS.txt`
-6. Marque como **Latest release** e publique. A release `v2.0` continua
-   disponível em `/releases/tag/v2.0` — não apague nem substitua os arquivos
-   antigos.
+6. Marque como **Latest release** e publique. As releases `v3.0` e `v2.0`
+   continuam disponíveis em `/releases/tag/v3.0` e `/releases/tag/v2.0` — não
+   apague nem substitua os arquivos antigos.
 
 ---
 
 ## 3. Texto sugerido para a release
 
 ```markdown
-## ACNL-Recomp v3.0
+## ACNL-Recomp v3.0.1
 
 Instalador e launcher para PC do ACNL-Recomp, a recompilação estática de
 Animal Crossing: New Leaf (Nintendo 3DS) para x86_64.
@@ -69,6 +69,8 @@ Animal Crossing: New Leaf (Nintendo 3DS) para x86_64.
   para habilitar a recompilação.
 
 ### Novidades
+- Correção: o `3dsrecomp` é opcional e não bloqueia mais a instalação nem a
+  abertura do launcher.
 - Launcher reescrito em PySide6/Qt, com nova identidade visual "folha modernizada".
 - Interface com 5 abas: Jogar, Gráficos, Controles, Estatísticas e Sobre.
 - Saudações automáticas com o usuário do PC e o período do dia, sem repetir a anterior.
@@ -78,7 +80,7 @@ Animal Crossing: New Leaf (Nintendo 3DS) para x86_64.
 - Versão portátil atualizada com `portable.flag`.
 
 ### Como usar
-1. Baixe `ACNL-Setup-3.0.exe` e execute.
+1. Baixe `ACNL-Setup-3.0.1.exe` e execute.
 2. Selecione a sua própria ROM (`.3ds` ou `.cxi`).
 3. Clique em Recompilar e depois em JOGAR.
 
@@ -96,7 +98,7 @@ Confira os hashes em `SHA256SUMS.txt`.
 ## 4. Checklist antes de publicar
 
 - [ ] Testar o instalador em uma **VM ou PC limpo** (sem MSYS2/GCC instalado).
-- [ ] Confirmar que `ACNL-Setup-3.0.exe` instala, abre o launcher e desinstala.
+- [ ] Confirmar que `ACNL-Setup-3.0.1.exe` instala, abre o launcher e desinstala.
 - [ ] Confirmar que a desinstalação preserva `game-data\`, `output\` e `launcher_config.json`.
 - [ ] Testar a versão portátil (`INICIAR.cmd`) em uma pasta nova.
 - [ ] Conferir os hashes de `SHA256SUMS.txt`.
@@ -112,9 +114,9 @@ Confira os hashes em `SHA256SUMS.txt`.
 No PowerShell, dentro da pasta dos arquivos baixados:
 
 ```powershell
-Get-FileHash .\ACNL-Setup-3.0.exe -Algorithm SHA256
-Get-FileHash .\ACNL-Portable-3.0.zip -Algorithm SHA256
-Get-FileHash .\ACNL-Installer-v3.0.zip -Algorithm SHA256
+Get-FileHash .\ACNL-Setup-3.0.1.exe -Algorithm SHA256
+Get-FileHash .\ACNL-Portable-3.0.1.zip -Algorithm SHA256
+Get-FileHash .\ACNL-Installer-v3.0.1.zip -Algorithm SHA256
 ```
 
 Compare com o conteúdo de `SHA256SUMS.txt`.

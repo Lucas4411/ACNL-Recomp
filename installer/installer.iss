@@ -1,5 +1,5 @@
-; ACNL-Recomp - instalador (Inno Setup 6/7)
-; Gera ACNL-Setup-3.0.exe com launcher + 3dsrecomp embutidos.
+﻿; ACNL-Recomp - instalador (Inno Setup 6/7)
+; Gera ACNL-Setup-3.0.1.exe com launcher + 3dsrecomp embutidos.
 ; Zakuro e w64devkit (GCC) sao baixados pelo ACNL-Bootstrap.exe no fim da instalacao.
 ;
 ; Antes de compilar, rode build\build-launcher.ps1 (PyInstaller gera o
@@ -7,7 +7,7 @@
 ; e coloque 3dsrecomp.exe aqui tambem.
 
 #define MyAppName "ACNL-Recomp"
-#define MyAppVersion "3.0"
+#define MyAppVersion "3.0.1"
 #define MyAppPublisher "ACNL-Recomp"
 #define MyAppExeName "ACNL-Launcher.exe"
 
@@ -22,7 +22,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=output
-OutputBaseFilename=ACNL-Setup-3.0
+OutputBaseFilename=ACNL-Setup-3.0.1
 SetupIconFile=leaf.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
@@ -34,7 +34,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
 RestartApplications=no
 InfoBeforeFile=..\docs\LEIA-ME.txt
-VersionInfoVersion=3.0.0.0
+VersionInfoVersion=3.0.1.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription=Instalador do ACNL-Recomp
 VersionInfoProductName={#MyAppName}

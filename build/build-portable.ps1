@@ -1,4 +1,4 @@
-<#
+﻿<#
     Monta a versao portatil (sem instalador) e gera o ZIP.
 
     Antes de rodar:
@@ -7,8 +7,8 @@
       3. (opcional) coloque 3dsrecomp.exe em installer\ para habilitar a recompilacao
 
     Saida:
-      dist\ACNL-Portable-3.0\        (pasta pronta para usar)
-      dist\ACNL-Portable-3.0.zip
+      dist\ACNL-Portable-3.0.1\        (pasta pronta para usar)
+      dist\ACNL-Portable-3.0.1.zip
 #>
 param(
     [string]$OutputDir
@@ -19,8 +19,8 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 if (-not $OutputDir) { $OutputDir = Join-Path $repo 'dist' }
 
-$staging = Join-Path $OutputDir 'ACNL-Portable-3.0'
-$zip     = Join-Path $OutputDir 'ACNL-Portable-3.0.zip'
+$staging = Join-Path $OutputDir 'ACNL-Portable-3.0.1'
+$zip     = Join-Path $OutputDir 'ACNL-Portable-3.0.1.zip'
 
 $obrigatorios = @(
     (Join-Path $repo 'installer\ACNL-Launcher.exe'),
