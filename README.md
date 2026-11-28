@@ -22,6 +22,12 @@ uma cópia legítima e gerar o seu próprio dump (`.3ds` ou `.cxi`).
 > [Releases](https://github.com/Lucas4411/ACNL-Recomp/releases) — não é preciso
 > compilar nada.
 
+> **Linux:** ainda não existe uma versão pronta, mas **planejo fazer uma no
+> futuro**. O launcher em PySide6/Qt já é multiplataforma; o que falta é o
+> runtime do jogo (Zakuro e 3dsrecomp são binários Windows x86_64) e um
+> bootstrap fora do PowerShell. Por enquanto, rodar o código no Linux abre a
+> interface e mexe com configs/estatísticas, mas o jogo não inicia.
+
 ---
 
 ## Downloads
@@ -85,9 +91,10 @@ fica ao lado do executável; na versão portátil isso é garantido pelo
   abrir, ganhar foco ou clicar na frase — sem repetir o anterior.
 - **Discord:** presença ativa somente durante a sessão de jogo.
 
-A interface é multiplataforma; **Zakuro e 3dsrecomp são binários Windows
-x86_64**. Fora do Windows, configs, estatísticas e UI funcionam, mas o jogo não
-inicia. O bootstrap continua em PowerShell (Windows).
+A interface é multiplataforma, mas **ainda não há build para Linux** — veja o
+aviso no início deste README. Zakuro e 3dsrecomp são binários Windows x86_64 e
+o bootstrap continua em PowerShell; fora do Windows, UI, configs e estatísticas
+funcionam, mas o jogo não inicia.
 
 ---
 
