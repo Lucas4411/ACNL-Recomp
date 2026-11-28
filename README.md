@@ -7,18 +7,20 @@
 
 # ACNL-Recomp
 
-Launcher e instalador do **ACNL-Recomp**, a recompilação estática de
-*Animal Crossing: New Leaf* (Nintendo 3DS) para x86_64 no Windows.
+Launcher, instalador e versão portátil do **ACNL-Recomp**, a recompilação
+estática de *Animal Crossing: New Leaf* (Nintendo 3DS) para x86_64.
 
-A versão **3.0** troca o antigo launcher PowerShell/WPF por uma interface em
-**PySide6/Qt**, com nova identidade visual, saudações dinâmicas, animações e
+A versão **3.0** substitui o antigo launcher PowerShell/WPF por uma interface
+em **PySide6/Qt**, com nova identidade visual, saudações dinâmicas, animações e
 **Rich Presence no Discord** — mantendo compatibilidade com o
-`launcher_config.json` e o `settings.toml` das versões anteriores.
+`launcher_config.json` e o `settings.toml` das versões anteriores. Hoje o jogo
+roda no Windows; a interface, configs e estatísticas também funcionam em outros
+sistemas.
 
 O projeto **não contém ROM, assets, saves nem código do jogo**. Você precisa de
 uma cópia legítima e gerar o seu próprio dump (`.3ds` ou `.cxi`).
 
-> **Usuário final:** baixe o instalador pronto na página de
+> **Usuário final:** baixe o instalador ou a versão portátil na página de
 > [Releases](https://github.com/Lucas4411/ACNL-Recomp/releases) — não é preciso
 > compilar nada.
 
@@ -36,10 +38,29 @@ uma cópia legítima e gerar o seu próprio dump (`.3ds` ou `.cxi`).
 | :--- | :--- |
 | `ACNL-Setup-3.0.exe` | Instalador: copia tudo para `%LOCALAPPDATA%\ACNL-Recomp` |
 | `ACNL-Portable-3.0.zip` | Portátil: pasta independente, sem instalação |
+| `ACNL-Installer-v3.0.zip` | Instalador + documentação |
+| `SHA256SUMS.txt` | Hashes para conferir o download |
 
-Ambas as versões baixam o **Zakuro** e o **w64devkit (GCC)** no primeiro uso,
-com verificação por SHA256. O `3dsrecomp.exe` não é redistribuído pelo projeto:
-copie o seu binário para a pasta do launcher para habilitar a recompilação.
+Todos os arquivos estão em
+[Releases](https://github.com/Lucas4411/ACNL-Recomp/releases/tag/v3.0). O
+instalador e a portátil baixam o **Zakuro** e o **w64devkit (GCC)** no primeiro
+uso, com verificação por SHA256. O `3dsrecomp.exe` **não é redistribuído**: copie
+o seu binário para a pasta do launcher para habilitar a recompilação.
+
+---
+
+## Novidades da v3.0
+
+- Launcher reescrito em **PySide6/Qt**, com tema "folha modernizada".
+- **5 abas:** Jogar, Gráficos, Controles, Estatísticas e Sobre.
+- **Saudações automáticas** com usuário do PC e período do dia, sem repetir a anterior.
+- **Discord Rich Presence** enquanto o jogo roda: nome, ROM e tempo de sessão.
+- **Novo ícone** multi-resolução (16–256 px) e ícone correto na barra de tarefas.
+- **Compatibilidade** com `launcher_config.json` e `settings.toml` preservada.
+- **Portátil** com `portable.flag`, mantendo o config dentro da própria pasta.
+
+> A release **v2.0** continua disponível em
+> [`releases/tag/v2.0`](https://github.com/Lucas4411/ACNL-Recomp/releases/tag/v2.0).
 
 ---
 
@@ -48,7 +69,7 @@ copie o seu binário para a pasta do launcher para habilitar a recompilação.
 | Pasta | Conteúdo |
 | :--- | :--- |
 | `launcher_py/` | Launcher em PySide6 (código, assets, `build.spec`, testes e README) |
-| `launcher/` | Launcher antigo em PowerShell/WPF e o `launcher_config.json` padrão |
+| `launcher/` | Launcher antigo em PowerShell/WPF — **legado**, não é mais distribuído |
 | `installer/` | `ACNL-Bootstrap.ps1`, `installer.iss` e o ícone do instalador |
 | `build/` | Scripts que geram o launcher, o setup e o zip portátil |
 | `portable/` | `INICIAR.cmd` e `ATUALIZAR-DEPENDENCIAS.cmd` |
@@ -61,11 +82,12 @@ copie o seu binário para a pasta do launcher para habilitar a recompilação.
 
 1. O **instalador** (Inno Setup) copia `ACNL-Launcher.exe` (PyInstaller, com Qt
    embutido), `ACNL-Bootstrap.exe`, o config padrão e a documentação.
-2. Na última tela, o **bootstrap** baixa o Zakuro e o w64devkit da página
+2. Ao final da instalação, o **bootstrap** baixa o Zakuro e o w64devkit da página
    oficial de releases, com até 3 tentativas, progresso e ETA, sempre validando
    SHA256.
 3. O **launcher** configura o Zakuro, lê/escreve `settings.toml`, mostra
-   estatísticas e controles, dispara o `3dsrecomp` e inicia o jogo.
+   estatísticas e controles, usa o `3dsrecomp` **quando ele está presente** e
+   inicia o jogo.
 4. Enquanto o jogo roda, o **Discord Rich Presence** mostra o nome do usuário,
    a ROM e o tempo de sessão.
 
@@ -89,7 +111,8 @@ fica ao lado do executável; na versão portátil isso é garantido pelo
 - **Sobre:** créditos, links e aviso legal.
 - **Saudações:** prefixo do horário + usuário do PC + complemento sorteado ao
   abrir, ganhar foco ou clicar na frase — sem repetir o anterior.
-- **Discord:** presença ativa somente durante a sessão de jogo.
+- **Discord:** presença ativa somente durante a sessão — mostra `Jogando como
+  <usuário>`, a ROM e o tempo decorrido, e some ao fechar o jogo ou o launcher.
 
 A interface é multiplataforma, mas **ainda não há build para Linux** — veja o
 aviso no início deste README. Zakuro e 3dsrecomp são binários Windows x86_64 e
@@ -99,6 +122,9 @@ funcionam, mas o jogo não inicia.
 ---
 
 ## Rodando do código
+
+Requer **Python 3.10+**. Para jogar, ainda é necessário estar no Windows e ter
+Zakuro, DLL recompilada e ROM.
 
 ```powershell
 python -m pip install -r launcher_py\requirements.txt
