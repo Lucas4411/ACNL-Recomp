@@ -168,7 +168,7 @@ function Test-SystemCompiler {
 function Get-ZakuroInfo {
     try {
         $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/fearkov/zakuro/releases/latest' `
-            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/2.0' } -TimeoutSec 30
+            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/3.0' } -TimeoutSec 30
         $asset = $release.assets | Where-Object { $_.name -eq 'zakuro-windows-x86_64.zip' } | Select-Object -First 1
         if ($asset) {
             $sha = ''
@@ -184,7 +184,7 @@ function Get-ZakuroInfo {
 function Get-W64Info {
     try {
         $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/skeeto/w64devkit/releases/latest' `
-            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/2.0' } -TimeoutSec 30
+            -Headers @{ 'User-Agent' = 'ACNL-Bootstrap/3.0' } -TimeoutSec 30
         $asset = $release.assets | Where-Object { $_.name -match '^w64devkit-x64-.*\.7z\.exe$' } | Select-Object -First 1
         if ($asset) {
             $sha = ''
@@ -224,7 +224,7 @@ function Download-File {
 
             $client = New-Object System.Net.Http.HttpClient
             $client.Timeout = [TimeSpan]::FromMinutes(30)
-            $client.DefaultRequestHeaders.UserAgent.ParseAdd('ACNL-Bootstrap/2.0')
+            $client.DefaultRequestHeaders.UserAgent.ParseAdd('ACNL-Bootstrap/3.0')
 
             $response = $null
             $stream = $null

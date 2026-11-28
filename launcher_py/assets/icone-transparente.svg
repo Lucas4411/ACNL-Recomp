@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Folha ACNL-Recomp sem fundo">
+  <defs>
+    <linearGradient id="leafLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3DDC84"/>
+      <stop offset="1" stop-color="#00B894"/>
+    </linearGradient>
+    <linearGradient id="leafRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00B894"/>
+      <stop offset="1" stop-color="#008F73"/>
+    </linearGradient>
+    <path id="leaf" d="M256 56 C128 128 88 264 256 452 C424 264 384 128 256 56 Z"/>
+    <clipPath id="leafClip"><use href="#leaf"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#leafClip)">
+    <path d="M256 56 C128 128 88 264 256 452 Z" fill="url(#leafLeft)"/>
+    <path d="M256 56 C384 128 424 264 256 452 Z" fill="url(#leafRight)"/>
+    <path d="M256 56 L256 452" stroke="#063C2F" stroke-width="7" opacity="0.55"/>
+    <g stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round">
+      <path d="M256 148 L178 194"/>
+      <path d="M256 228 L166 266"/>
+      <path d="M256 308 L186 340"/>
+      <path d="M256 148 L334 194"/>
+      <path d="M256 228 L346 266"/>
+      <path d="M256 308 L326 340"/>
+    </g>
+  </g>
+
+  <use href="#leaf" fill="none" stroke="#094E3D" stroke-width="5" stroke-linejoin="round"/>
+
+  <g fill="#3DDC84" opacity="0.85">
+    <rect x="382" y="112" width="8" height="8" rx="2"/>
+    <rect x="398" y="128" width="8" height="8" rx="2" opacity="0.6"/>
+    <rect x="382" y="144" width="8" height="8" rx="2" opacity="0.35"/>
+  </g>
+</svg>

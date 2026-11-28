@@ -38,5 +38,10 @@ game-data/
 
 # Configuração local (pode conter caminho da ROM)
 launcher_config.local.json
+launcher_py/launcher_config.json
 settings.toml
 *.log
+
+# Python
+__pycache__/
+*.pyc

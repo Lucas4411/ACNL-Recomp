@@ -9,15 +9,17 @@ do código-fonte.
 
 | Item | Observação |
 | :--- | :--- |
-| Windows 10/11 64 bits | O launcher é WPF/PowerShell e o alvo é x86_64 |
+| Windows 10/11 64 bits | Alvo do Zakuro e do 3dsrecomp é x86_64 |
+| Python 3.10+ | Roda o launcher em desenvolvimento e o PyInstaller |
 | Windows PowerShell 5.1 | Já vem no Windows (`powershell.exe`) |
-| [ps2exe](https://github.com/MScholtes/PS2EXE) | Compila os `.ps1` em `.exe` |
-| [Inno Setup 6](https://jrsoftware.org/isinfo.php) | Gera o `ACNL-Setup-2.0.exe` |
-| `3dsrecomp.exe` | Recompilador (MIT). Não é redistribuído aqui |
+| [ps2exe](https://github.com/MScholtes/PS2EXE) | Compila o bootstrap `.ps1` em `.exe` |
+| [Inno Setup 6/7](https://jrsoftware.org/isinfo.php) | Gera o `ACNL-Setup-3.0.exe` |
+| `3dsrecomp.exe` | Recompilador (MIT). Não é redistribuído aqui (opcional no build) |
 
-Instale o ps2exe uma vez:
+Instale as dependências uma vez:
 
 ```powershell
+python -m pip install -r launcher_py\requirements.txt
 Install-Module ps2exe -Scope CurrentUser
 ```
 
@@ -28,7 +30,7 @@ pronto. Duas opções:
 
 - **Compilar:** `cargo build --release` no repositório do 3dsrecomp e copiar
   `target\release\3dsrecomp.exe`.
-- **Extrair do instalador oficial:** rode `ACNL-Setup-2.0.exe` (da página de
+- **Extrair do instalador oficial:** rode `ACNL-Setup-3.0.exe` (da página de
   releases) e copie o `3dsrecomp.exe` da pasta de instalação.
 
 Coloque o arquivo em `installer\3dsrecomp.exe`.
@@ -58,7 +60,7 @@ os acentos no Windows PowerShell).
 powershell -ExecutionPolicy Bypass -File build\build-installer.ps1
 ```
 
-Saída: `installer\output\ACNL-Setup-2.0.exe`.
+Saída: `installer\output\ACNL-Setup-3.0.exe`.
 
 Se o Inno Setup estiver em outro lugar:
 
@@ -76,8 +78,8 @@ powershell -ExecutionPolicy Bypass -File build\build-portable.ps1
 
 Saída:
 
-- `dist\ACNL-Portable-2.0\` — pasta pronta para usar
-- `dist\ACNL-Portable-2.0.zip`
+- `dist\ACNL-Portable-3.0\` — pasta pronta para usar
+- `dist\ACNL-Portable-3.0.zip`
 
 ---
 
@@ -86,7 +88,7 @@ Saída:
 O launcher roda direto como script, o que ajuda a depurar a interface:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File launcher\ACNL-Launcher.ps1
+python launcher_py\src\main.py
 ```
 
 Para o launcher encontrar o projeto, ele deve estar na mesma pasta de
@@ -104,10 +106,10 @@ installer\
   leaf.ico
   installer.iss
   output\
-    ACNL-Setup-2.0.exe     (build)
+    ACNL-Setup-3.0.exe     (build)
 dist\
-  ACNL-Portable-2.0\
-  ACNL-Portable-2.0.zip
+  ACNL-Portable-3.0\
+  ACNL-Portable-3.0.zip
 ```
 
 ---
@@ -119,7 +121,7 @@ dist\
   `Get-Module ps2exe -ListAvailable`.
 - **Acentos quebrados no `.exe`:** os `.ps1` precisam de BOM UTF-8; o
   `build-launcher.ps1` já cuida disso.
-- **`ISCC.exe nao encontrado`:** instale o Inno Setup 6 ou use `-Iscc`.
+- **`ISCC.exe nao encontrado`:** instale o Inno Setup 6/7 ou use `-Iscc`.
 - **Instalador não compila por falta de arquivo:** rode
-  `build\build-launcher.ps1` antes e confirme que `installer\3dsrecomp.exe`
-  existe.
+  `build\build-launcher.ps1` antes. O `3dsrecomp.exe` é opcional — sem ele o
+  pacote é gerado sem a recompilação disponível.

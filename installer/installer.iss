@@ -1,12 +1,13 @@
-; ACNL-Recomp - instalador (Inno Setup 6)
-; Gera ACNL-Setup-2.0.exe com launcher + 3dsrecomp embutidos.
+; ACNL-Recomp - instalador (Inno Setup 6/7)
+; Gera ACNL-Setup-3.0.exe com launcher + 3dsrecomp embutidos.
 ; Zakuro e w64devkit (GCC) sao baixados pelo ACNL-Bootstrap.exe no fim da instalacao.
 ;
-; Antes de compilar, rode build\build-launcher.ps1 (gera ACNL-Launcher.exe e
-; ACNL-Bootstrap.exe nesta pasta) e coloque 3dsrecomp.exe aqui tambem.
+; Antes de compilar, rode build\build-launcher.ps1 (PyInstaller gera o
+; ACNL-Launcher.exe com PySide6 embutido; ps2exe gera o ACNL-Bootstrap.exe)
+; e coloque 3dsrecomp.exe aqui tambem.
 
 #define MyAppName "ACNL-Recomp"
-#define MyAppVersion "2.0"
+#define MyAppVersion "3.0"
 #define MyAppPublisher "ACNL-Recomp"
 #define MyAppExeName "ACNL-Launcher.exe"
 
@@ -21,7 +22,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=output
-OutputBaseFilename=ACNL-Setup-2.0
+OutputBaseFilename=ACNL-Setup-3.0
 SetupIconFile=leaf.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
@@ -33,7 +34,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
 RestartApplications=no
 InfoBeforeFile=..\docs\LEIA-ME.txt
-VersionInfoVersion=2.0.0.0
+VersionInfoVersion=3.0.0.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription=Instalador do ACNL-Recomp
 VersionInfoProductName={#MyAppName}
@@ -48,7 +49,11 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "ACNL-Launcher.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "ACNL-Bootstrap.exe"; DestDir: "{app}"; Flags: ignoreversion
+; O 3dsrecomp nao e redistribuido pelo projeto. Se o arquivo estiver presente,
+; o instalador o inclui; caso contrario o usuario deve copi-lo depois.
+#if FileExists("3dsrecomp.exe")
 Source: "3dsrecomp.exe"; DestDir: "{app}"; Flags: ignoreversion
+#endif
 Source: "leaf.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\docs\LEIA-ME.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
