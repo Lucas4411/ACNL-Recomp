@@ -4,6 +4,7 @@ installer/ACNL-Bootstrap.exe
 installer/3dsrecomp.exe
 installer/output/
 dist/
+build/_pyinstaller/
 
 # Dependências baixadas em tempo de execução
 zakuro/
