@@ -46,7 +46,9 @@ ou caminhos pessoais. Os arquivos da release são gerados pelos scripts em
    - `ACNL-Portable-3.0.zip`
    - `ACNL-Installer-v3.0.zip`
    - `SHA256SUMS.txt`
-6. Marque como **Latest release** e publique.
+6. Marque como **Latest release** e publique. A release `v2.0` continua
+   disponível em `/releases/tag/v2.0` — não apague nem substitua os arquivos
+   antigos.
 
 ---
 
@@ -59,17 +61,21 @@ Instalador e launcher para PC do ACNL-Recomp, a recompilação estática de
 Animal Crossing: New Leaf (Nintendo 3DS) para x86_64.
 
 ### O que o instalador faz
-- Instala o launcher e o recompilador `3dsrecomp`.
+- Instala o launcher PySide6/Qt e o bootstrap.
 - Baixa automaticamente o runtime Zakuro e o compilador w64devkit (GCC).
 - Verifica os downloads por SHA256, com até 3 tentativas e exibição de velocidade/ETA.
 - Abre o launcher ao terminar.
+- O `3dsrecomp.exe` é opcional: copie o seu binário para a pasta do launcher
+  para habilitar a recompilação.
 
 ### Novidades
-- Janela do jogo com o título limpo ("Animal Crossing: New Leaf") e ícone da folha.
-- Progresso real da recompilação (X de Y arquivos e porcentagem).
-- Botão Cancelar durante a recompilação.
-- Downloads mais confiáveis (SHA256 + retry).
-- Versão portátil em ZIP.
+- Launcher reescrito em PySide6/Qt, com nova identidade visual "folha modernizada".
+- Interface com 5 abas: Jogar, Gráficos, Controles, Estatísticas e Sobre.
+- Saudações automáticas com o usuário do PC e o período do dia, sem repetir a anterior.
+- Discord Rich Presence enquanto o jogo está rodando: nome, ROM e tempo de sessão.
+- Novo ícone multi-resolução (16–256) e compatibilidade com `launcher_config.json`
+  e `settings.toml`.
+- Versão portátil atualizada com `portable.flag`.
 
 ### Como usar
 1. Baixe `ACNL-Setup-3.0.exe` e execute.
